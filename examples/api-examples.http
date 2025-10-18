@@ -1,0 +1,41 @@
+### Получить баланс пользователя 1
+GET http://localhost:3000/api/balance/1
+
+### Списать 100$ с баланса пользователя 1
+POST http://localhost:3000/api/balance/1/debit
+Content-Type: application/json
+
+{
+  "amount": 100,
+  "description": "Покупка товара за $100"
+}
+
+### Пополнить баланс на 50$
+POST http://localhost:3000/api/balance/1/credit
+Content-Type: application/json
+
+{
+  "amount": 50,
+  "description": "Возврат средств"
+}
+
+### Получить историю транзакций (первая страница)
+GET http://localhost:3000/api/balance/1/transactions?page=1&limit=5
+
+### Получить историю транзакций (вторая страница)
+GET http://localhost:3000/api/balance/1/transactions?page=2&limit=5
+
+### Пересчитать баланс пользователя 1
+POST http://localhost:3000/api/balance/1/recalculate
+
+### Списать 200$ (проверка недостаточности средств)
+POST http://localhost:3000/api/balance/1/debit
+Content-Type: application/json
+
+{
+  "amount": 2000,
+  "description": "Попытка списать больше чем есть на балансе"
+}
+
+### Получить баланс несуществующего пользователя
+GET http://localhost:3000/api/balance/999
